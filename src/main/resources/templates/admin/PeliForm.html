@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="https://">
 <head>
 <meta charset="utf-8">
 <title>Insert title here</title>
@@ -8,9 +8,10 @@
 	<h1>Formulario de peliculas</h1>
 
 
-	<form action="">
+	<form th:action="@{/admind/save-peli}" th:object="${pelicula}">
 
-		<input type="text" placeholder="Titulo" /> <input type="date">
+		<input type="text" placeholder="Titulo" />
+		 <input type="date">
 		<input type="file" />
 		<button type="submit">Guardar pelicula</button>
 
