@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="https://">
+<html xmlns:th="https://www.thymeleaf-org">
 <head>
 <meta charset="utf-8">
 <title>Insert title here</title>
@@ -8,12 +8,25 @@
 	<h1>Formulario de peliculas</h1>
 
 
-	<form th:action="@{/admind/save-peli}" th:object="${pelicula}">
+<div th:if="${peliculaGuardada!=null}" th:text="${peliculaGuardada}"></div>
+	<form th:action="@{/admin/save-peli}" th:object="${pelicula}"
+		method="POST" enctype="multipart/form-data">
 
-		<input type="text" placeholder="Titulo" />
-		 <input type="date">
-		<input type="file" />
-		<button type="submit">Guardar pelicula</button>
+
+		<div class="form-group my-4">
+			<label>Título</label> <input type="text" th:field="*{titulo}"
+				class="form-control" />
+		</div>
+
+
+		<div class="form-group my-4">
+			<label>Fecha</label> <input type="date" th:field="*{fechaEstreno}"
+				class="form-control" />
+		</div>
+		<div class="form-group my-4">
+			<label>File</label> <input type="file" name="file" />
+		</div>
+		<button type="submit">Guardar Pelicula</button>
 
 	</form>
 

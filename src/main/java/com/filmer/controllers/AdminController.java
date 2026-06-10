@@ -57,10 +57,6 @@ public class AdminController {
 				
 				feedBackMessage.addFlashAttribute("peliculaGuardada", "peliculaGuardada");
 				
-				
-				
-				
-				
 
 			} catch (Exception e) {
 				e.getCause().getMessage();
@@ -69,6 +65,6 @@ public class AdminController {
 
 			
 		}
-		return "redirect:admin/peli-form";
+		return "redirect:/admin/peli-form";
 	}
 }
