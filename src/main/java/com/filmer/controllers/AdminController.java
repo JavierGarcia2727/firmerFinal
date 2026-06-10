@@ -37,7 +37,7 @@ public class AdminController {
 
 	@PostMapping("/save-peli")
 	public String savePeli(@RequestParam(name = "file", required = false) MultipartFile portada, Pelicula pelicula,
-			RedirectAttributes feedBackMessage) {
+			RedirectAttributes redirect) {
 
 		if (!portada.isEmpty()) {
 
@@ -55,8 +55,8 @@ public class AdminController {
 				peliculaService.save(pelicula);
 				
 				
-				feedBackMessage.addFlashAttribute("peliculaGuardada", "peliculaGuardada");
-				
+				redirect.addFlashAttribute("peliculaGuardada", "peliculaGuardada");
+				redirect.addAttribute("peliParaActor", pelicula);
 
 			} catch (Exception e) {
 				e.getCause().getMessage();
@@ -65,6 +65,6 @@ public class AdminController {
 
 			
 		}
-		return "redirect:/admin/peli-form";
+		return "redirect:/actors/actors/actors-form";
 	}
 }
