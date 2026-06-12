@@ -53,9 +53,13 @@ public class AdminController {///admin/peli-form
 				
 				
 				peliculaService.save(pelicula);
-				redirect.addFlashAttribute("peliGuardada", "Película guardada");
+				
+				
+				redirect.addFlashAttribute("peliculaGuardada", "peliculaGuardada");
 				redirect.addFlashAttribute("peliParaActor", pelicula);
-
+				
+			
+				
 			} catch (Exception e) {
 				e.getCause().getMessage();
 
@@ -64,8 +68,7 @@ public class AdminController {///admin/peli-form
 			
 		}
 		
-		System.out.println("=====================  2 2 ============== /save-peli ");
+		System.out.println("=====================  2  ============== /save-peli ");
 		return "redirect:/actors/actors-form";
-		
 	}
 }

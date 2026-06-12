@@ -16,23 +16,22 @@ import com.filmer.service.IActorService;
 
 @Controller
 @RequestMapping("/actors")
-@SessionAttributes("peliParaActor")
 //@SessionAttributes("peliParaActor")
+@SessionAttributes("peliParaActor")
 public class ActorController {
 //	redirect:/actors/actors-form
 	@Autowired
 	private IActorService actorService;
 
-	  @GetMapping("/actors-form") 
-	  
-	  public String actorsForm(Actor actor, Model model, @ModelAttribute("peliParaActor")Pelicula pelicula) {
+	@GetMapping("/actors-form")
+	public String actorsForm(Actor actor, Model model, @ModelAttribute("peliParaActor") Pelicula pelicula) {
 
 		System.out.println("==================== xx =============== /actors-form ");
 
 		model.addAttribute("actor", new Actor());
 		model.addAttribute("film", pelicula);
 		System.out.println("=====================  xxx  ============== /actors-form ");
-		return "admin/actorsForm";
+		return "/admin/actorsForm";
 	}
 
 
