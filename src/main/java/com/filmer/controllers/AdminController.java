@@ -20,7 +20,7 @@ import com.filmer.service.IPeliculaService;
 
 @Controller
 @RequestMapping("/admin")
-public class AdminController {
+public class AdminController {///admin/peli-form
 
 	
 	@Autowired
@@ -30,7 +30,7 @@ public class AdminController {
 	
 	@GetMapping("/peli-form")
 	public String peliForm(Model model) {
-
+		System.out.println("=====================  sii   ============== /peli-form ");
 		model.addAttribute("pelicula", new Pelicula());
 		return "admin/peliForm";
 	}
@@ -38,7 +38,7 @@ public class AdminController {
 	@PostMapping("/save-peli")
 	public String savePeli(@RequestParam(name = "file", required = false) MultipartFile portada, Pelicula pelicula,
 			RedirectAttributes redirect) {
-
+		System.out.println("=====================    ============== /save-peli");
 		if (!portada.isEmpty()) {
 
 			String ruta = "C://Temp//uploads";
@@ -53,10 +53,8 @@ public class AdminController {
 				
 				
 				peliculaService.save(pelicula);
-				
-				
-				redirect.addFlashAttribute("peliculaGuardada", "peliculaGuardada");
-				redirect.addAttribute("peliParaActor", pelicula);
+				redirect.addFlashAttribute("peliGuardada", "Película guardada");
+				redirect.addFlashAttribute("peliParaActor", pelicula);
 
 			} catch (Exception e) {
 				e.getCause().getMessage();
@@ -65,6 +63,9 @@ public class AdminController {
 
 			
 		}
-		return "redirect:/actors/actors/actors-form";
+		
+		System.out.println("=====================  2 2 ============== /save-peli ");
+		return "redirect:/actors/actors-form";
+		
 	}
 }

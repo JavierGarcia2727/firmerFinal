@@ -6,5 +6,24 @@
 </head>
 <body>
 
+
+	<div th:if="${actorGuardado}" th:text="${actorGuardado}"></div>
+
+
+	<form th:action="@{/actors/save}" th:object="${actor}" method="POST">
+
+
+		<select th:field="*{pelicula}">
+			<option th:value="${film.id}" th:text="${film.titulo}"></option>
+		</select>
+		
+		 <input type="text" th:field="*{nombre}"> 
+		 <input type="text" th:field="*{apellidos}">
+
+
+<button type="submit">Guardar actor</button>
+	</form>
+
+
 </body>
 </html>
