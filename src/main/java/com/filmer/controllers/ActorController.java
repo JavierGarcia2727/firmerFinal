@@ -42,7 +42,7 @@ public class ActorController {
 	
 	actorService.saveActor(actor);
 		
-		redirect.addAttribute("actorGuardado", "Actor guardado");
+		redirect.addFlashAttribute("actorGuardado", "Actor guardado");
 		
 		return "redirect:/actors/actors-form";
 	}
