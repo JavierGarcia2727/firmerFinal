@@ -30,7 +30,7 @@ public class ActorController {
 
 		model.addAttribute("actor", new Actor());
 		model.addAttribute("film", pelicula);
-		System.out.println("=====================  xxx  ============== /actors-form ");
+		System.out.println("=====================  zzz ============== /actors-form "+pelicula);
 		return "/admin/actorsForm";
 	}
 
