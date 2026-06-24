@@ -31,6 +31,8 @@ public class Usuario {
         inverseJoinColumns = @JoinColumn(name = "rol_id"))
 	private Set<Rol> roles = new HashSet<Rol>();
 
+	
+	
 	public Usuario(Long id, String username, String password, Set<Rol> roles) {
 
 		this.id = id;

@@ -11,12 +11,12 @@ import javax.persistence.Id;
 import org.springframework.lang.NonNull;
 
 import com.filmer.enums.RolNombre;
-//git push -u origin main
+
 @Entity
 public class Rol {
-
+	
 	@Id
-	@GeneratedValue(strategy= GenerationType.IDENTITY)
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 	
 	@NonNull
@@ -24,15 +24,12 @@ public class Rol {
 	@Column(unique = true)
 	private RolNombre rolNombre;
 
-	public Rol() {
-		
-	}
-
 	public Rol(int id, RolNombre rolNombre) {
-		
 		this.id = id;
 		this.rolNombre = rolNombre;
 	}
+	
+	public Rol() {}
 
 	public int getId() {
 		return id;
@@ -49,7 +46,6 @@ public class Rol {
 	public void setRolNombre(RolNombre rolNombre) {
 		this.rolNombre = rolNombre;
 	}
-	
 	
 	
 }
