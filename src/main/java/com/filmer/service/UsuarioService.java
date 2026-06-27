@@ -38,4 +38,24 @@ public class UsuarioService {
 		return usuarioDao.existsById(id);
 		
 	}
+	
+	public boolean existsByUsername(String username) {
+		return usuarioDao.existsByUsername(username);
+		
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 }
